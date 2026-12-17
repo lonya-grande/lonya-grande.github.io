@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 const hero=document.querySelector('.hero'), media=hero.querySelector('.hero-media'), ctl=hero.querySelector('.hero-controls'), cap=hero.querySelector('.hero-caption'), dots=ctl.querySelector('[data-dots]');
 const names=['Vista aérea de la plaza de Lonya Grande','Piedra del Zapato al atardecer'];const images=[];let current=0,timer=null;const motion=matchMedia('(prefers-reduced-motion: reduce)');let paused=motion.matches;
 function display(i){if(!images.length)return;current=(i+images.length)%images.length;images.forEach((s,j)=>{s.img.classList.toggle('current',j===current);s.dot.setAttribute('aria-current',String(j===current))});cap.textContent=images[current].name;cap.hidden=false;}
-function schedule(){clearInterval(timer);if(!paused&&!document.hidden&&images.length>1)timer=setInterval(()=>display(current+1),3000);}
+function schedule(){clearInterval(timer);if(!paused&&!document.hidden&&images.length>1)timer=setInterval(()=>display(current+1),6000);}
 
 document.addEventListener('visibilitychange',schedule);motion.addEventListener?.('change',e=>{paused=e.matches;schedule()});
 function addSlide(img,name){const dot=document.createElement('button');dot.type='button';dot.className='dot';dot.textContent='●';dot.setAttribute('aria-label','Ver '+name);const entry={img,name,dot};dot.onclick=()=>{display(images.indexOf(entry));schedule()};images.push(entry);dots.append(dot);if(images.length===1)display(0);else dot.setAttribute('aria-current','false');ctl.hidden=images.length<2;schedule();}
