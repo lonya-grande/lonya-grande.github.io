@@ -3,3 +3,9 @@
 
 /* Justificación editorial general */
 body p,body article li,body main li,body dd,body blockquote,body figcaption,body .description,body .desc,body .intro,body .hero-caption{ text-align:justify; text-align-last:start; hyphens:auto; overflow-wrap:break-word; }
+
+/* Responsive safeguards: preserve existing visual identity */
+img,video,svg{max-width:100%}iframe{max-width:100%}input,select,textarea,button{max-width:100%}input,select,textarea{min-width:0}figure{min-width:0}a,button,h1,h2,h3{overflow-wrap:break-word}pre{max-width:100%;overflow:auto}table{max-width:100%}nav>*{min-width:0} @media(max-width:700px){input,select,textarea{font-size:16px}p,figcaption,li{overflow-wrap:break-word} }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.cards>*,.services>*,#detailContent>*,#businessPage>*{min-width:0}dialog{max-height:90dvh;overflow-y:auto} @media(max-width:480px){body p,body figcaption,body article li{ text-align:left;hyphens:none} .content h3{overflow-wrap:anywhere} .actions>*{max-width:100%} }
